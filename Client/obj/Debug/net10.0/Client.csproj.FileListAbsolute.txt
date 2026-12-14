@@ -1,0 +1,14 @@
+/home/greepy/WORK/Programming/SocketChatApp/Client/bin/Debug/net10.0/Client
+/home/greepy/WORK/Programming/SocketChatApp/Client/bin/Debug/net10.0/Client.deps.json
+/home/greepy/WORK/Programming/SocketChatApp/Client/bin/Debug/net10.0/Client.runtimeconfig.json
+/home/greepy/WORK/Programming/SocketChatApp/Client/bin/Debug/net10.0/Client.dll
+/home/greepy/WORK/Programming/SocketChatApp/Client/bin/Debug/net10.0/Client.pdb
+/home/greepy/WORK/Programming/SocketChatApp/Client/obj/Debug/net10.0/Client.GeneratedMSBuildEditorConfig.editorconfig
+/home/greepy/WORK/Programming/SocketChatApp/Client/obj/Debug/net10.0/Client.AssemblyInfoInputs.cache
+/home/greepy/WORK/Programming/SocketChatApp/Client/obj/Debug/net10.0/Client.AssemblyInfo.cs
+/home/greepy/WORK/Programming/SocketChatApp/Client/obj/Debug/net10.0/Client.csproj.CoreCompileInputs.cache
+/home/greepy/WORK/Programming/SocketChatApp/Client/obj/Debug/net10.0/Client.dll
+/home/greepy/WORK/Programming/SocketChatApp/Client/obj/Debug/net10.0/refint/Client.dll
+/home/greepy/WORK/Programming/SocketChatApp/Client/obj/Debug/net10.0/Client.pdb
+/home/greepy/WORK/Programming/SocketChatApp/Client/obj/Debug/net10.0/Client.genruntimeconfig.cache
+/home/greepy/WORK/Programming/SocketChatApp/Client/obj/Debug/net10.0/ref/Client.dll

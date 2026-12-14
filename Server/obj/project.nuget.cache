@@ -1,0 +1,10 @@
+{
+  "version": 2,
+  "dgSpecHash": "pfUmzHoyFWE=",
+  "success": true,
+  "projectFilePath": "/home/greepy/WORK/Programming/SocketChatApp/Server/SocketChatApp.csproj",
+  "expectedPackageFiles": [
+    "/home/greepy/.nuget/packages/microsoft.aspnetcore.app.ref/10.0.14/microsoft.aspnetcore.app.ref.10.0.14.nupkg.sha512"
+  ],
+  "logs": []
+}
