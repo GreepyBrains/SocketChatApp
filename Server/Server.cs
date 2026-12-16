@@ -53,7 +53,8 @@ class Server
 
         packetHandlers = new Dictionary<int, PacketHandler>()
         {
-            {(int)Messages.WELCOME, ServerHandle.WelcomeReceived}
+            {(int)Messages.WELCOME, ServerHandle.WelcomeReceived},
+            {(int)Messages.LOGIN, ServerHandle.LoginReceived},
         };
 
         Console.WriteLine($"Packets initialized!");

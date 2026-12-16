@@ -12,3 +12,4 @@
 /home/greepy/WORK/Programming/SocketChatApp/Client/obj/Debug/net10.0/Client.pdb
 /home/greepy/WORK/Programming/SocketChatApp/Client/obj/Debug/net10.0/Client.genruntimeconfig.cache
 /home/greepy/WORK/Programming/SocketChatApp/Client/obj/Debug/net10.0/ref/Client.dll
+/home/greepy/WORK/Programming/SocketChatApp/Client/obj/Debug/net10.0/Client.sourcelink.json

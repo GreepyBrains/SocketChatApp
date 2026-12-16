@@ -4,19 +4,23 @@ using System.Net.Sockets;
 
 class Client
 {
-    public static Client client;
+    public static Client instance;
     public static int dataBufferSize = 4096;
 
     public static string ip = "127.0.0.1";
     public static int port = 5565;
     public static int id = 0;
     public static TCP tcp;
-
+    
+    public ClientStates state = ClientStates.CONNECTED;
+    public string username;
+    public string password;
     delegate void PacketHandler(Packet _packet);
     static Dictionary<int, PacketHandler> packetHandlers;
     
     public Client()
     {
+        instance = this;
         tcp = new TCP();
         Connect();
     }
@@ -25,6 +29,11 @@ class Client
     {
         InitializeClientData();
         tcp.Connect();
+    }
+
+    public Client GetClient()
+    {
+        return this;
     }
 
     public class TCP 
@@ -148,7 +157,8 @@ class Client
     {
         packetHandlers = new Dictionary<int, PacketHandler>()
         {
-            { (int)Messages.WELCOME, ClientHandle.Welcome}
+            { (int)Messages.WELCOME, ClientHandle.Welcome},
+            {(int)Messages.LOGIN, ClientHandle.Login}
         };
 
         Console.WriteLine("Initialized Packets!");

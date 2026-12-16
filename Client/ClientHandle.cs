@@ -9,6 +9,35 @@ namespace Client
             Console.WriteLine($"{_message.textMessage}"); 
             Client.id = _message.toClient;
             ClientSend.WelcomeReceived();
+
+            Client.instance.state = ClientStates.LOGIN;
+        }
+
+        public static void Login(Packet _packet)
+        {
+            LoginMessage _message = MessageFactory.ReadLoginMessage(_packet);
+            
+            Console.Clear();
+            switch((LoginResponses)_message.response)
+            {
+                case LoginResponses.FAILED:
+                    Client.instance.username = "";
+                    Client.instance.password = "";
+                    Client.instance.state = ClientStates.LOGIN;
+                    break;
+
+                case LoginResponses.REGISTERED:
+                    Console.WriteLine("Your account got created!");
+                    Client.instance.state = ClientStates.CHATTING;
+                    break;
+
+                case LoginResponses.LOGIN:
+                    Console.WriteLine($"Welcome back {Client.instance.username}");
+                    Client.instance.state = ClientStates.CHATTING;
+                    break;
+            }
+
+            Console.ReadKey();
         }
     }
 }

@@ -26,3 +26,4 @@
 /home/greepy/WORK/Programming/SocketChatApp/Server/obj/Debug/net10.0/SocketChatApp.pdb
 /home/greepy/WORK/Programming/SocketChatApp/Server/obj/Debug/net10.0/SocketChatApp.genruntimeconfig.cache
 /home/greepy/WORK/Programming/SocketChatApp/Server/obj/Debug/net10.0/ref/SocketChatApp.dll
+/home/greepy/WORK/Programming/SocketChatApp/Server/obj/Debug/net10.0/SocketChatApp.sourcelink.json

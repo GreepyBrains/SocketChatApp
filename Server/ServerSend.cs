@@ -19,7 +19,14 @@ namespace SocketChatApp
 
         public static void Welcome(int _toClient, string _msg)
         {
-            Packet _sendMessage = MessageFactory.CreateWelcomeMessage(0, _toClient, _msg);
+            Packet _sendMessage = MessageFactory.CreateWelcomeMessage(_toClient, _msg);
+
+            SendData(_toClient, _sendMessage);
+        }
+
+        public static void Login(int _toClient, LoginResponses _response)
+        {
+            Packet _sendMessage = MessageFactory.CreateLoginMessage(_toClient, "", "", (int)_response);
 
             SendData(_toClient, _sendMessage);
         }

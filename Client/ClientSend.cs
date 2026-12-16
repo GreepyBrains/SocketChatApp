@@ -10,7 +10,13 @@ namespace Client
 
         public static void WelcomeReceived()
         {
-            Packet _sendMessage = MessageFactory.CreateWelcomeMessage(Client.id, 0, $"Client {Client.id} successfully connected!");
+            Packet _sendMessage = MessageFactory.CreateWelcomeMessage(0, $"Client {Client.id} successfully connected!");
+            SendData(_sendMessage);
+        }
+
+        public static void SendLogin()
+        {
+            Packet _sendMessage = MessageFactory.CreateLoginMessage(0, Client.instance.username, Client.instance.password);
             SendData(_sendMessage);
         }
     }

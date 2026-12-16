@@ -6,7 +6,9 @@ namespace Client
 /// <summary>Sent from server to client.</summary>
     public enum Messages
     {
-        WELCOME = 1
+        WELCOME = 1,
+        LOGIN = 2,
+        CHAT = 3,
     }
 
     public class Packet : IDisposable
