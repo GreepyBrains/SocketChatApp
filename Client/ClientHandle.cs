@@ -36,8 +36,6 @@ namespace Client
                     Client.instance.state = ClientStates.CHATTING;
                     break;
             }
-
-            Console.ReadKey();
         }
 
         public static void GetUserData(Packet _packet)
@@ -48,7 +46,8 @@ namespace Client
 
         public static void GetChatHistory(Packet _packet)
         {
-            //Chat
+            ChatLogMessage _message = MessageFactory.ReadChatLogMessage(_packet);
+            Client.chatLogs = _message.chatLogs;
         }
     }
 }

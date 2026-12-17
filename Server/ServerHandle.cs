@@ -19,8 +19,7 @@ namespace SocketChatApp
             //TODO check if exists, check if login valid respond
             
             ServerSend.Login(_msg.fromClient, HandleLogin(_msg.username, _msg.password, _fromClient));
-
-            ServerSend.SendUserData();
+            
         }
 
         static LoginResponses HandleLogin(string _username, string _password, int _currentClientId)
@@ -60,16 +59,12 @@ namespace SocketChatApp
                     return LoginResponses.FAILED;
                 }
             }
-
-            
-            return LoginResponses.FAILED;
         }
 
         public static void ChatMessageReceived(int _fromClient, Packet _packet)
         {
             ChatMessage _msg = MessageFactory.ReadChatMessage(_packet);
             Console.WriteLine($"User {_msg.chatData.fromUsername} send a message to User {_msg.chatData.toUsername} containing: \n{_msg.chatData.message}");
-
 
             //Write message into chat history
             string filePath = "chatlogs.json";
@@ -87,13 +82,15 @@ namespace SocketChatApp
                 List<ChatData> chatHistory = new List<ChatData>();
                 chat = new ChatLog(chatHistory, _msg.chatData.fromUsername, _msg.chatData.toUsername);
                 chatLogList.Add(chat);
-                Console.WriteLine("New Chatlog added!");
+                Console.WriteLine($"New Chatlog between {_msg.chatData.fromUsername} and {_msg.chatData.toUsername} added!");
             }
-            Console.WriteLine(chat);
-
+            Console.WriteLine(_msg.chatData.fromUsername);
+            Console.WriteLine(_msg.chatData.toUsername);
             chat = chatLogList.Find(x => (x.fromUsername == _msg.chatData.fromUsername && x.toUsername == _msg.chatData.toUsername) || (x.fromUsername == _msg.chatData.toUsername && x.toUsername == _msg.chatData.fromUsername));
             chat.chatHistory.Add(_msg.chatData);
             File.WriteAllText(filePath, JsonSerializer.Serialize(chatLogList));
+
+            ServerSend.SendChatLogs(_fromClient);
         }
     }
 }

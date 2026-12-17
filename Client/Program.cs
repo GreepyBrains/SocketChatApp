@@ -52,6 +52,10 @@ class Program
             case ClientStates.SELECTING_CHAT_PARTNER:
                 BuildChatPartnerSelection();
                 break;
+
+            default:
+                Console.WriteLine("Hier ist ordentlich was schief gelaufen :)");
+                break;
         }
     }
 
@@ -61,10 +65,26 @@ class Program
         Console.WriteLine($"[{(selectionMenuIndex == 0 ? "X":" ")}] Create new Chat");
         Console.WriteLine($"");
         Console.WriteLine($"--Chat History--");
-        int chatHistoryCount = 3;
-        Console.WriteLine($"[{(selectionMenuIndex == 1 ? "X":" ")}] Username1");
-        Console.WriteLine($"[{(selectionMenuIndex == 2 ? "X":" ")}] Username2");
-        Console.WriteLine($"[{(selectionMenuIndex == 3 ? "X":" ")}] Username3");
+
+        string selectedUser = "";
+        int selectedUserId = 0;
+        int chatHistoryCount = Client.chatLogs.Count;
+        
+        if(chatHistoryCount == 0)
+            Console.WriteLine("No chats yet.");
+        else
+        {
+            for(int i = 0; i < chatHistoryCount; i++)
+            {
+                string chatUserName = Client.chatLogs[i].toUsername == Client.instance.username ? Client.chatLogs[i].fromUsername : Client.chatLogs[i].toUsername;
+                Console.WriteLine($"[{(selectionMenuIndex == i + 1 ? "X":" ")}] {chatUserName}");
+                if(selectionMenuIndex == i+1)
+                {
+                    selectedUser = Client.userData.Where(x => x.Value == chatUserName).FirstOrDefault().Value;
+                    selectedUserId = Client.userData.Where(x => x.Value == chatUserName).FirstOrDefault().Key;
+                }
+            }
+        }
         Console.WriteLine("###################################################");
         ConsoleKeyInfo pressedKey = Console.ReadKey(true);
         switch(pressedKey.Key)
@@ -87,6 +107,12 @@ class Program
                 {
                     Client.instance.state = ClientStates.SELECTING_CHAT_PARTNER;
                     Console.Clear();
+                    BuildChatPartnerSelection();
+                }else
+                {
+                    Console.Clear();
+                    BuildChatWindow(new KeyValuePair<int, string>(selectedUserId, selectedUser));
+
                 }
                 break;
             
@@ -107,6 +133,8 @@ class Program
         int iterationIndex = 0;
         string selectedUser = "";
         int selectedUserId = 0;
+        if(Client.userData.Count == 0)
+            Console.WriteLine("There is no one to chat with :(");
         foreach(KeyValuePair<int, string> user in Client.userData)
         {
             if(user.Value == client.username)
@@ -155,8 +183,20 @@ class Program
     {
         Console.WriteLine("###################################################");
         Console.WriteLine($"Chat with: {_chatPartner.Value}");
-        Console.WriteLine("HIER KOMMT DER CHAT VERLAUF HIN!");
+        List<ChatData> history = Client.chatLogs.Where(x => x.fromUsername == _chatPartner.Value || x.toUsername == _chatPartner.Value).FirstOrDefault()?.chatHistory.ToList();
+        if(history == null)
+        {
+            Console.WriteLine("No messages yet.");
+        }
+        else
+        {
+            for(int i = 0; i < history.Count; i++)
+            {
+                Console.WriteLine($"[{history[i].sendDate}] {history[i].fromUsername}: {history[i].message}");
+            }
+        }
         Console.WriteLine("---------------------------------------------------");
+        Console.WriteLine("New message: ");
         string message = Console.ReadLine();
         if(message == "" || message == null || message.IsWhiteSpace())
             BuildChatWindow(_chatPartner);

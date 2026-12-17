@@ -2,9 +2,16 @@ namespace Client;
 
 public class ChatLog
 {
-    public ChatData[] chatHistory;
-    public string fromUsername;
-    public string toUsername;
+    public List<ChatData> chatHistory {get; set;}
+    public string fromUsername {get; set;}
+    public string toUsername {get; set;}
+
+    public ChatLog(List<ChatData> chatHistory, string fromUsername, string toUsername)
+    {
+        this.chatHistory = chatHistory;
+        this.fromUsername = fromUsername;
+        this.toUsername = toUsername;
+    }
 }
 
 public class ChatData

@@ -11,6 +11,7 @@ namespace Client
         CHAT = 3,
         SEND_CHAT_MESSAGE = 4,
         GET_USERDATA = 5,
+        SEND_CHAT_LOGS = 6,
     }
 
     public class Packet : IDisposable

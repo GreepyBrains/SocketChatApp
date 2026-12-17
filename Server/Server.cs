@@ -21,11 +21,6 @@ class Server
 
         InitializeServerData();
     }
-
-    public void Update()
-    {
-    }
-
     //Callbacks
     public void OnClientConnectCallback(IAsyncResult _callback)
     {
@@ -62,6 +57,28 @@ class Server
         Console.WriteLine($"Packets initialized!");
     }
 
+    public static void FixUserdata()
+    {
+        //Ductape code damit das alles funktioniert ^^
+        string filePath = "userdata.json";
+        List<ClientData> clientDataList = new List<ClientData>();
+        if(!File.Exists(filePath))
+        {
+            File.WriteAllText(filePath, JsonSerializer.Serialize(clientDataList));
+        }
+
+        var jsonData = JsonSerializer.Deserialize<List<ClientData>>(File.ReadAllText(filePath));
+        
+        if(jsonData != null)
+            clientDataList = jsonData;
+
+        for( int i = 0; i < clientDataList.Count; i++)
+        {
+            clientDataList[i].clientId = -i;
+        }
+        File.WriteAllText(filePath, JsonSerializer.Serialize(clientDataList));
+    }
+
     public static Dictionary<int, string> GetUserData()
     {
             string filePath = "userdata.json";
@@ -77,7 +94,6 @@ class Server
             int index = 1;
             foreach(ClientData data in jsonData)
             {
-                data.clientId = -index;
                 userData.Add(data.clientId, data.username);
                 index++;
             }

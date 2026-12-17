@@ -10,13 +10,13 @@ class Program
 
     static void Main(string[] args)
     {
+        Server.FixUserdata(); //Ductape
+        Console.Clear();
         Console.WriteLine("Starting server..");
         server = new Server(5565);
-
         //Main Loop
         while(isRunning)
         {
-            server.Update();
             Thread.Sleep(200);
         }
     }

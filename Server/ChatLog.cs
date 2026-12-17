@@ -1,4 +1,5 @@
 namespace SocketChatApp;
+using System.Text.Json.Serialization;
 
 public class ChatLog
 {
@@ -22,12 +23,13 @@ public class ChatData
     public string fromUsername {get; set;}
     public string toUsername {get; set;}
 
-    public ChatData(DateTime _dateTime, string _message, string _fromUser, string _toUser)
+    [JsonConstructor]
+    public ChatData(DateTime sendDate, string message, string fromUsername, string toUsername)
     {
-        sendDate = _dateTime;
-        message = _message;
-        fromUsername = _fromUser;
-        toUsername = _toUser;
+        this.sendDate = sendDate;
+        this.message = message;
+        this.fromUsername = fromUsername;
+        this.toUsername = toUsername;
     }
 
     public ChatData(ChatData _chatData)

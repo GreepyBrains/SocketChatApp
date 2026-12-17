@@ -42,7 +42,7 @@ namespace Client
             Packet chatPacket = CreateBasePacket(Messages.SEND_CHAT_MESSAGE, _toClient);
             chatPacket.Write(_chatData.sendDate.Ticks);
             chatPacket.Write(_chatData.message);
-            chatPacket.Write(_chatData.attachment);
+            //chatPacket.Write(_chatData.attachment);
             chatPacket.Write(_chatData.fromUsername);
             chatPacket.Write(_chatData.toUsername);
             return chatPacket;
@@ -73,6 +73,36 @@ namespace Client
 
             return new UserDataMessage(userData);
         }
+
+        public static ChatLogMessage ReadChatLogMessage(Packet _packet)
+        {
+            int fromClient = _packet.ReadInt();
+            int toClient = _packet.ReadInt();
+
+            List<ChatLog> chatLogs = new List<ChatLog>();
+            int chatLogCount = _packet.ReadInt();
+            for(int i = 0; i < chatLogCount; i++)
+            {
+                string fromUsername = _packet.ReadString();
+                string toUsername = _packet.ReadString();
+                int chatHistoryCount = _packet.ReadInt();
+
+                List<ChatData> chatHistory = new List<ChatData>();
+
+                for(int j = 0; j < chatHistoryCount; j++)
+                {
+                    chatHistory.Add(new ChatData(
+                                new DateTime(_packet.ReadLong()),
+                                _packet.ReadString(), //Message
+                                _packet.ReadString(), //From Username
+                                _packet.ReadString() //To Username
+                                ));
+                }
+                chatLogs.Add(new ChatLog(chatHistory, fromUsername, toUsername));
+            }
+
+            return new ChatLogMessage(chatLogs);
+        }
     }
     
     public record WelcomeMessage(int fromClient, int toClient, string msg);
@@ -81,7 +111,7 @@ namespace Client
 
     public record ChatMessage(int fromClient, int toClient, ChatData chatData);
 
-    public record ChatHistoryMessage(List<ChatLog> chatLogs);
+    public record ChatLogMessage(List<ChatLog> chatLogs);
 
     public record UserDataMessage(Dictionary<int, string> clientData);
 

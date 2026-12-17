@@ -57,6 +57,29 @@ namespace SocketChatApp
             return new ChatMessage(fromClient, toClient, chatData);
         }
 
+        public static Packet CreateChatLogMessage(int _toClient, List<ChatLog> chatLogs)
+        {
+            Packet chatLogPacket = CreateBasePacket(Messages.SEND_CHAT_LOGS, _toClient);
+            chatLogPacket.Write(chatLogs.Count()); //number of chat logs
+
+            for(int i = 0; i < chatLogs.Count(); i++)
+            {
+                chatLogPacket.Write(chatLogs[i].fromUsername);
+                chatLogPacket.Write(chatLogs[i].toUsername);
+                chatLogPacket.Write(chatLogs[i].chatHistory.Count()); //number of history entries
+
+                for(int j = 0; j < chatLogs[i].chatHistory.Count(); j++)
+                {
+                    chatLogPacket.Write(chatLogs[i].chatHistory[j].sendDate.Ticks);
+                    chatLogPacket.Write(chatLogs[i].chatHistory[j].message);
+                    chatLogPacket.Write(chatLogs[i].chatHistory[j].fromUsername);
+                    chatLogPacket.Write(chatLogs[i].chatHistory[j].toUsername);
+                }
+            }
+
+            return chatLogPacket;
+        }
+
         public static Packet CreateUserDataMessage(UserDataMessage _userDataMessage)
         {
             Packet userDataPacket = CreateBasePacket(Messages.GET_USERDATA, 0);
@@ -97,6 +120,8 @@ namespace SocketChatApp
 
         public ChatData chatData = _chatData;
     }
+
+    public record ChatLogMessage();
 
     public class UserDataMessage(Dictionary<int, string> _clientData) 
     {
