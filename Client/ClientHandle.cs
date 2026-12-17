@@ -6,7 +6,7 @@ namespace Client
         {
             WelcomeMessage _message = MessageFactory.ReadWelcomeMessage(_packet);
 
-            Console.WriteLine($"{_message.textMessage}"); 
+            Console.WriteLine($"{_message.msg}"); 
             Client.id = _message.toClient;
             ClientSend.WelcomeReceived();
 
@@ -38,6 +38,17 @@ namespace Client
             }
 
             Console.ReadKey();
+        }
+
+        public static void GetUserData(Packet _packet)
+        {
+            UserDataMessage _message = MessageFactory.ReadUserDataMessage(_packet);
+            Client.userData = _message.clientData;
+        }
+
+        public static void GetChatHistory(Packet _packet)
+        {
+            //Chat
         }
     }
 }

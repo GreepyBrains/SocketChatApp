@@ -3,5 +3,6 @@ public enum ClientStates
 {
     CONNECTED,
     LOGIN,
-    CHATTING
+    CHATTING,
+    SELECTING_CHAT_PARTNER,
 }

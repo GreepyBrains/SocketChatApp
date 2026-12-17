@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("SocketChatApp")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+e11f931ea7a37c95ab8eed6c904bc1a20b281eef")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+df6c1dde6e704c446912a8aa10a658a234db935e")]
 [assembly: System.Reflection.AssemblyProductAttribute("SocketChatApp")]
 [assembly: System.Reflection.AssemblyTitleAttribute("SocketChatApp")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

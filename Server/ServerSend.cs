@@ -30,5 +30,12 @@ namespace SocketChatApp
 
             SendData(_toClient, _sendMessage);
         }
+
+        public static void SendUserData()
+        {
+            Packet _sendMessage = MessageFactory.CreateUserDataMessage(new UserDataMessage(Server.GetUserData()));
+
+            SendToAll(_sendMessage);
+        }
     }
 }

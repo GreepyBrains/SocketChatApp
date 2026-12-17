@@ -18,6 +18,8 @@ class Client
     delegate void PacketHandler(Packet _packet);
     static Dictionary<int, PacketHandler> packetHandlers;
     
+    public static Dictionary<int, string> userData;
+    public static List<ChatLog> chatLogs;
     public Client()
     {
         instance = this;
@@ -158,7 +160,9 @@ class Client
         packetHandlers = new Dictionary<int, PacketHandler>()
         {
             { (int)Messages.WELCOME, ClientHandle.Welcome},
-            {(int)Messages.LOGIN, ClientHandle.Login}
+            {(int)Messages.LOGIN, ClientHandle.Login},
+            {(int)Messages.GET_USERDATA, ClientHandle.GetUserData},
+            //{(int)Messages.SEND_CHAT_MESSAGE, ClientHandle.Chat},
         };
 
         Console.WriteLine("Initialized Packets!");

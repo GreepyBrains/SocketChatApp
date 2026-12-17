@@ -41,7 +41,7 @@ namespace SocketChatApp
             Packet chatPacket = CreateBasePacket(Messages.SEND_CHAT_MESSAGE, _toClient);
             chatPacket.Write(_chatData.sendDate.Ticks);
             chatPacket.Write(_chatData.message);
-            chatPacket.Write(_chatData.attachment);
+            //chatPacket.Write(_chatData.attachment);
             chatPacket.Write(_chatData.fromUsername);
             chatPacket.Write(_chatData.toUsername);
             return chatPacket;
@@ -55,6 +55,20 @@ namespace SocketChatApp
             ChatData chatData = new ChatData(new DateTime(_packet.ReadLong()), _packet.ReadString(), _packet.ReadString(), _packet.ReadString());
 
             return new ChatMessage(fromClient, toClient, chatData);
+        }
+
+        public static Packet CreateUserDataMessage(UserDataMessage _userDataMessage)
+        {
+            Packet userDataPacket = CreateBasePacket(Messages.GET_USERDATA, 0);
+            userDataPacket.Write(_userDataMessage.clientData.Count); //Amount of current users
+            
+            foreach(KeyValuePair<int, string> user in _userDataMessage.clientData)
+            {
+                userDataPacket.Write(user.Key);
+                userDataPacket.Write(user.Value);
+            }
+
+            return userDataPacket;
         }
     }
     
@@ -96,4 +110,3 @@ namespace SocketChatApp
         LOGIN
     }
 }
-

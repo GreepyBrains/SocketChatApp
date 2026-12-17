@@ -57,38 +57,33 @@ namespace Client
 
             return new ChatMessage(fromClient, toClient, chatData);
         }
+
+        public static UserDataMessage ReadUserDataMessage(Packet _packet)
+        {
+            int fromClient = _packet.ReadInt();
+            int toClient = _packet.ReadInt();
+            
+            int userDataCount = _packet.ReadInt();
+            Dictionary<int, string> userData = new Dictionary<int, string>();
+
+            for(int i = 0; i < userDataCount; i++)
+            {
+                userData.Add(_packet.ReadInt(), _packet.ReadString());
+            }
+
+            return new UserDataMessage(userData);
+        }
     }
     
-    public class WelcomeMessage(int _fromClient, int _toClient, string _msg)
-    {
-        public int fromClient = _fromClient;
-        public int toClient = _toClient;
-        
-        public string textMessage = _msg;
-    }
+    public record WelcomeMessage(int fromClient, int toClient, string msg);
 
-    public class LoginMessage(int _fromClient, int _toClient, string _username, string _password, int _response)
-    {
-        public int fromClient = _fromClient;
-        public int toClient = _toClient;
-        
-        public string username = _username;
-        public string password = _password;
-        public LoginResponses response = (LoginResponses)_response;
-    }
+    public record LoginMessage(int fromClient, int toClient, string username, string password, int response);
 
-    public class ChatMessage(int _fromClient, int _toClient, ChatData _chatData)
-    {
-        public int fromClient = _fromClient;
-        public int toClient = _toClient;
+    public record ChatMessage(int fromClient, int toClient, ChatData chatData);
 
-        public ChatData chatData = _chatData;
-    }
+    public record ChatHistoryMessage(List<ChatLog> chatLogs);
 
-    public class UserDataMessage(Dictionary<int, string> _clientData) 
-    {
-        public Dictionary<int, string> clientData = _clientData; //clientId and username
-    }
+    public record UserDataMessage(Dictionary<int, string> clientData);
 
     public enum LoginResponses
     {

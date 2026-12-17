@@ -11,7 +11,7 @@ public class ChatData
 {
     public DateTime sendDate;
     public string message;
-    public byte[] attachment;
+    public byte[] attachment = new byte[2042];
     public string fromUsername;
     public string toUsername;
 
