@@ -84,6 +84,11 @@ namespace SocketChatApp
         public ChatData chatData = _chatData;
     }
 
+    public class UserDataMessage(Dictionary<int, string> _clientData) 
+    {
+        public Dictionary<int, string> clientData = _clientData; //clientId and username
+    }
+
     public enum LoginResponses
     {
         FAILED,
