@@ -10,6 +10,7 @@ namespace Client
         LOGIN = 2,
         CHAT = 3,
         SEND_CHAT_MESSAGE = 4,
+        GET_USERDATA = 5,
     }
 
     public class Packet : IDisposable
