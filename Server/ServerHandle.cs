@@ -84,8 +84,6 @@ namespace SocketChatApp
                 chatLogList.Add(chat);
                 Console.WriteLine($"New Chatlog between {_msg.chatData.fromUsername} and {_msg.chatData.toUsername} added!");
             }
-            Console.WriteLine(_msg.chatData.fromUsername);
-            Console.WriteLine(_msg.chatData.toUsername);
             chat = chatLogList.Find(x => (x.fromUsername == _msg.chatData.fromUsername && x.toUsername == _msg.chatData.toUsername) || (x.fromUsername == _msg.chatData.toUsername && x.toUsername == _msg.chatData.fromUsername));
             chat.chatHistory.Add(_msg.chatData);
             File.WriteAllText(filePath, JsonSerializer.Serialize(chatLogList));

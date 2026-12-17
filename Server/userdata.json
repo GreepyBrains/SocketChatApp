@@ -1,1 +1,1 @@
-[{"username":"erik","password":"123","clientId":3},{"username":"tester","password":"123","clientId":14},{"username":"the cooler erik","password":"123","clientId":8}]
+[{"username":"erik","password":"123","clientId":1},{"username":"tester","password":"123","clientId":-1},{"username":"the cooler erik","password":"123","clientId":2}]
