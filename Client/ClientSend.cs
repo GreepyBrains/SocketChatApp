@@ -19,5 +19,18 @@ namespace Client
             Packet _sendMessage = MessageFactory.CreateLoginMessage(0, Client.instance.username, Client.instance.password);
             SendData(_sendMessage);
         }
+
+        public static void SendChatHistory()
+        {
+
+        }
+
+        public static void SendChatMessage(string _message, int _toClient)
+        {
+            //TODO get a list of all clients with their ID and username
+            ChatData chatData = new ChatData(DateTime.Now, _message, Client.instance.username, "TODO");
+            Packet _sendMessage = MessageFactory.CreateChatMessage(_toClient, chatData);
+            SendData(_sendMessage);
+        }
     }
 }

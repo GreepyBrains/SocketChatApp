@@ -9,6 +9,7 @@ namespace SocketChatApp
         WELCOME = 1,
         LOGIN = 2,
         CHAT = 3,
+        SEND_CHAT_MESSAGE = 4,
     }
 
     public class Packet : IDisposable

@@ -36,6 +36,26 @@ namespace SocketChatApp
         {
             return new LoginMessage(_packet.ReadInt(), _packet.ReadInt(), _packet.ReadString(), _packet.ReadString(), _packet.ReadInt());
         }
+        public static Packet CreateChatMessage(int _toClient, ChatData _chatData)
+        {
+            Packet chatPacket = CreateBasePacket(Messages.SEND_CHAT_MESSAGE, _toClient);
+            chatPacket.Write(_chatData.sendDate.Ticks);
+            chatPacket.Write(_chatData.message);
+            chatPacket.Write(_chatData.attachment);
+            chatPacket.Write(_chatData.fromUsername);
+            chatPacket.Write(_chatData.toUsername);
+            return chatPacket;
+        }
+
+        public static ChatMessage ReadChatMessage (Packet _packet)
+        {
+            int fromClient = _packet.ReadInt();
+            int toClient = _packet.ReadInt();
+            
+            ChatData chatData = new ChatData(new DateTime(_packet.ReadLong()), _packet.ReadString(), _packet.ReadString(), _packet.ReadString());
+
+            return new ChatMessage(fromClient, toClient, chatData);
+        }
     }
     
     public class WelcomeMessage(int _fromClient, int _toClient, string _msg)
@@ -54,6 +74,14 @@ namespace SocketChatApp
         public string username = _username;
         public string password = _password;
         public LoginResponses response = (LoginResponses)_response;
+    }
+
+    public class ChatMessage(int _fromClient, int _toClient, ChatData _chatData)
+    {
+        public int fromClient = _fromClient;
+        public int toClient = _toClient;
+
+        public ChatData chatData = _chatData;
     }
 
     public enum LoginResponses

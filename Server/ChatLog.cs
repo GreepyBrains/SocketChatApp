@@ -2,14 +2,24 @@ namespace SocketChatApp;
 
 public class ChatLog
 {
-    public ChatMessage[] chatHistory;
+    public ChatData[] chatHistory;
     public string fromUsername;
     public string toUsername;
 }
 
-public class ChatMessage
+public class ChatData
 {
     public DateTime sendDate;
     public string message;
     public byte[] attachment;
+    public string fromUsername;
+    public string toUsername;
+
+    public ChatData(DateTime _dateTime, string _message, string _fromUser, string _toUser)
+    {
+        sendDate = _dateTime;
+        message = _message;
+        fromUsername = _fromUser;
+        toUsername = _toUser;
+    }
 }
